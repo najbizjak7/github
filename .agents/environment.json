@@ -1,0 +1,9 @@
+{
+  "install": "npm ci --no-audit --no-fund && npx next typegen",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev"
+    }
+  ]
+}
