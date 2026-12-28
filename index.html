@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parkour Giants</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Hero sekcija */
+    .hero {
+      text-align: center;
+      padding: 56px 24px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 8px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Sekcija: O igri */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .hook-box {
+      background-color: var(--bg-card);
+      border-left: 4px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 8px;
+      color: var(--text-muted);
+    }
+
+    /* Tri ključne značilnosti */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Navodila / Kontrole */
+    .controls-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .controls-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .controls-list li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .controls-list strong {
+      color: var(--text-main);
+    }
+
+    kbd {
+      display: inline-block;
+      background-color: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .pro-tip {
+      background-color: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .pro-tip strong {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 1. Hero sekcija -->
+    <header class="hero">
+      <h1>Parkour Giants</h1>
+      <h2>Prevladaj na višini. Obvladaj ritem. Postani velikan parkourja.</h2>
+      <p>
+        Stopi v svet, kjer se gravitacija sreča s surovo hitrostjo. Skoči čez ogromne ovire,
+        izvajaj brezhibne poteze v zraku in dokaži, da imaš reflekse za vrh lestvice.
+      </p>
+      <a href="https://tvoja-igra.si" target="_blank" rel="noopener noreferrer" class="btn">Igraj zdaj</a>
+    </header>
+
+    <!-- 2. Kratek opis igranja -->
+    <section class="section">
+      <h2 class="section-title">O igri</h2>
+      <div class="hook-box">
+        V <strong>Parkour Giants</strong> je vsaka sekunda odločilna. Prevzameš nadzor nad agilnim tekačem na vrtoglavih višinah, kjer se proge raztezajo čez monumentalne zgradbe in lebdeče platforme. Tvoj cilj je preprost: ohrani zagon, natančno odmeri skoke in premagaj vedno bolj zahtevne ovire. Bolj ko so tvoji gibi tekoči, hitrejši postaneš – ena sama napaka pa te lahko stane dragocenega časa ali padca v globino.
+      </div>
+    </section>
+
+    <!-- 3. Tri ključne značilnosti -->
+    <section class="section">
+      <h2 class="section-title">Ključne značilnosti</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Tekoč in hiter gibalni sistem</h3>
+          <p>Izkusi odzivne kontrole, zasnovane za popoln »flow«. Kombiniraj skoke, zdrse in teke po stenah brez nepotrebnega zatikanja.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🏙️</span>
+          <h3>Monumentalne proge polne izzivov</h3>
+          <p>Od začetniških skokov do brutalnih vertikalnih izzivov. Vsaka stopnja testira tvoje reflekse in nagrajuje tiste, ki najdejo najhitrejšo linijo.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🏆</span>
+          <h3>Tekmuj s časom in samim seboj</h3>
+          <p>Lovi popoln tek, izboljšuj svoje osebne rekorde in odkrij skrite bližnjice, ki te bodo ločile od povprečnih igralcev.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Navodila za igranje -->
+    <section class="section">
+      <h2 class="section-title">Kako igrati</h2>
+      <div class="controls-box">
+        <ul class="controls-list">
+          <li><strong>Premikanje:</strong> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ali puščične tipke</li>
+          <li><strong>Skok / Dvojni skok:</strong> <kbd>Preslednica (Space)</kbd></li>
+          <li><strong>Zdrs / Počep:</strong> <kbd>Shift</kbd> ali <kbd>C</kbd> <em>(za nizke ovire)</em></li>
+          <li><strong>Hitri ponovni zagon:</strong> <kbd>R</kbd> <em>(za boljši čas)</em></li>
+        </ul>
+        <div class="pro-tip">
+          <strong>Nasvet za uspeh:</strong> Ne ustavljaj se! Ohranjanje gibanja je ključ do daljših skokov. Opazuj robove platform in se pripravi na naslednji gib, še preden pristaneš.
+        </div>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
